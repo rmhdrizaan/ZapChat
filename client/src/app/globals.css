@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background-primary: 245 245 247;
+    --background-secondary: 232 232 237;
+    --background-tertiary: 209 209 214;
+    --background-elevated: 255 255 255;
+    
+    --text-primary: 29 29 31;
+    --text-secondary: 110 110 115;
+    --text-tertiary: 134 134 139;
+    --text-quaternary: 161 161 166;
+    --text-placeholder: 199 199 204;
+    
+    --accent-blue: 0 122 255;
+    --accent-green: 52 199 89;
+    --accent-indigo: 88 86 214;
+    --accent-orange: 255 149 0;
+    --accent-pink: 255 45 85;
+    --accent-purple: 175 82 222;
+    --accent-red: 255 59 48;
+    --accent-teal: 90 200 250;
+    --accent-yellow: 255 204 0;
+  }
+
+  .dark {
+    --background-primary: 0 0 0;
+    --background-secondary: 28 28 30;
+    --background-tertiary: 44 44 46;
+    --background-elevated: 28 28 30;
+    
+    --text-primary: 242 242 247;
+    --text-secondary: 142 142 147;
+    --text-tertiary: 99 99 102;
+    --text-quaternary: 72 72 74;
+    --text-placeholder: 58 58 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background-primary text-text-primary antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Apple-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-text-quaternary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-quaternary/50;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent-blue/20 text-text-primary;
+  }
+}
+
+@layer components {
+  /* Glass effect */
+  .glass {
+    @apply backdrop-blur-md bg-white/70 dark:bg-black/70 border border-white/20 dark:border-white/10;
+  }
+
+  .glass-elevated {
+    @apply backdrop-blur-xl bg-white/80 dark:bg-black/80 border border-white/30 dark:border-white/15 shadow-lg;
+  }
+
+  /* Text gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-blue to-accent-purple;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-background-elevated rounded-2xl border border-white/10 dark:border-white/5 shadow-sm;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 bg-background-secondary/50 border border-text-placeholder/30 rounded-xl 
+           focus:outline-none focus:ring-2 focus:ring-accent-blue/30 focus:border-accent-blue/50
+           transition-all duration-200 placeholder:text-text-placeholder;
+  }
+
+  .input-error {
+    @apply border-accent-red/50 focus:ring-accent-red/30 focus:border-accent-red/50;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200 
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed 
+           flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-accent-blue text-white hover:bg-accent-blue/90 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-background-secondary text-text-primary hover:bg-background-tertiary;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-text-primary hover:bg-background-secondary;
+  }
+
+  .btn-danger {
+    @apply bg-accent-red text-white hover:bg-accent-red/90;
+  }
+
+  /* Typography */
+  .heading-1 {
+    @apply text-4xl font-semibold tracking-tight;
+  }
+
+  .heading-2 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+
+  .heading-3 {
+    @apply text-xl font-semibold;
+  }
+
+  .body-large {
+    @apply text-lg leading-relaxed;
+  }
+
+  .body {
+    @apply text-base leading-normal;
+  }
+
+  .caption {
+    @apply text-sm text-text-secondary;
+  }
+
+  /* Utility classes */
+  .animate-in {
+    @apply animate-fade-in;
+  }
+
+  .animate-slide-up {
+    @apply animate-slide-up;
+  }
+
+  .animate-slide-down {
+    @apply animate-slide-down;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
